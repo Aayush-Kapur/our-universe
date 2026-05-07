@@ -67,7 +67,7 @@ export default function LandingPage() {
     setTimeout(() => router.push('/universe'), 1200);
   };
 
-  if (!mounted) return <div className="min-h-screen bg-[#050510]" />;
+  if (!mounted) return null;
 
   // Parallax offset from mouse
   const px = (mouse.x / window.innerWidth - 0.5) * 2;

@@ -83,7 +83,7 @@ export default function UniversePage() {
 
   const config = moodConfig[mood];
 
-  if (!mounted) return <div className="min-h-screen bg-[#050510]" />;
+  if (!mounted) return null;
 
   // Parallax offsets
   const px = (mouse.x / window.innerWidth - 0.5) * 2;
