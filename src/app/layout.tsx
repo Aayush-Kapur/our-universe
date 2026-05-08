@@ -44,7 +44,15 @@ export default function RootLayout({
             __html: `
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js');
+                  if (window.location.hostname === 'localhost') {
+                    navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                      for(let registration of registrations) {
+                        registration.unregister();
+                      }
+                    });
+                  } else {
+                    navigator.serviceWorker.register('/sw.js');
+                  }
                 });
               }
             `,

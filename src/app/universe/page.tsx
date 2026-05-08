@@ -101,7 +101,10 @@ export default function UniversePage() {
         setTimeout(() => setUnlockNotification(null), 8000);
       }, 10000);
     }
-    setUnlockedRooms(getUnlockedRooms(state));
+    // Unlock all rooms for testing
+    import('@/lib/engine').then(({ UNLOCKABLE_ROOMS }) => {
+      setUnlockedRooms(UNLOCKABLE_ROOMS);
+    });
 
     // Session time tracking
     return () => {
