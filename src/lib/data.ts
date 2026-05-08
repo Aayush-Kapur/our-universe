@@ -459,3 +459,218 @@ export const moodConfig: Record<MoodType, {
     ambience: 'wind',
   },
 };
+
+// ============================================
+// PHASE 2 — Living Universe Content
+// ============================================
+
+export const nightlyEventConfig: Record<string, {
+  label: string;
+  emoji: string;
+  description: string;
+  color: string;
+}> = {
+  'comet-night': { label: 'Comet Night', emoji: '☄️', description: 'A comet trails across the sky tonight.', color: '#88ccff' },
+  'lantern-night': { label: 'Lantern Night', emoji: '🏮', description: 'Warm lanterns rise into the darkness.', color: '#ffaa55' },
+  'piano-evening': { label: 'Piano Evening', emoji: '🎹', description: 'The universe hums with soft piano tonight.', color: '#b8a9c9' },
+  'cosmic-storm': { label: 'Cosmic Storm', emoji: '⚡', description: 'A gentle cosmic storm drifts through.', color: '#9966ff' },
+  'snowfall': { label: 'Snowfall', emoji: '❄️', description: 'Soft snow falls between the stars.', color: '#ddeeff' },
+  'moon-whisper': { label: 'Moon Whisper', emoji: '🌙', description: 'The moon has something to say tonight.', color: '#ffeedd' },
+  'vhs-nostalgia': { label: 'VHS Night', emoji: '📼', description: 'Tonight feels like rewinding a tape.', color: '#ff9988' },
+  'northern-lights': { label: 'Northern Lights', emoji: '🌌', description: 'Aurora waves dance across the sky.', color: '#66ffaa' },
+  'clear-night': { label: 'Clear Night', emoji: '✦', description: 'The universe is quiet and clear tonight.', color: '#ffffff' },
+};
+
+export const constellationData = [
+  { id: 'gudiyas-crown', name: "Gudiya's Crown", stars: 5, lore: "A crown of light, placed by someone who loves deeply." },
+  { id: 'jimmys-arrow', name: "Jimmy's Arrow", stars: 4, lore: "Always pointing toward home." },
+  { id: 'the-promise', name: "The Promise", stars: 6, lore: "Some patterns in the sky never break." },
+  { id: 'the-bridge', name: "The Bridge", stars: 5, lore: "Connecting two hearts across any distance." },
+  { id: 'the-lullaby', name: "The Lullaby", stars: 4, lore: "A melody frozen in starlight." },
+  { id: 'infinity-loop', name: "Infinity Loop", stars: 7, lore: "No beginning. No end. Just us." },
+  { id: 'the-garden', name: "The Garden", stars: 5, lore: "Where patience grows into something beautiful." },
+  { id: 'first-light', name: "First Light", stars: 4, lore: "The moment everything changed." },
+  { id: 'the-shelter', name: "The Shelter", stars: 6, lore: "A safe place made of stars." },
+  { id: 'moonpath', name: "Moonpath", stars: 5, lore: "A trail only visible to those who wait." },
+  { id: 'the-whisper', name: "The Whisper", stars: 3, lore: "Quiet. Listen." },
+  { id: 'forever-knot', name: "Forever Knot", stars: 8, lore: "Tied by choice, not by chance." },
+];
+
+export const companionDialogue = {
+  spark: [
+    "✦ a tiny light appeared...",
+    "✦ something flickered in the corner of your eye.",
+    "✦ a spark drifted past. was it real?",
+    "✦ the smallest light... watching you.",
+  ],
+  orb: [
+    "✦ Mochi floated closer. It seems curious.",
+    "✦ Mochi is glowing softly tonight.",
+    "✦ Mochi drifted near you. It feels safe here.",
+    "✦ Mochi pulsed gently. It remembers you.",
+    "✦ Mochi found something. Look closer...",
+    "✦ Mochi seems happy you're here.",
+    "✦ Mochi circled around you. It's excited.",
+    "✦ a gentle hum... Mochi is nearby.",
+  ],
+  spirit: [
+    "✦ Mochi glows brighter when you're around.",
+    "✦ Mochi whispers: 'I'm glad you came back.'",
+    "✦ Mochi is watching over you tonight.",
+    "✦ Mochi knows your favorite mood. It adjusted the stars.",
+    "✦ Mochi left a small gift in the corner...",
+    "✦ Mochi: 'Stay a while. The universe is softer with you.'",
+    "✦ Mochi nuzzled against the nearest star.",
+    "✦ Mochi: 'I kept your seat warm.'",
+    "✦ Mochi danced between the constellations. For you.",
+    "✦ Mochi: 'You carry so much light, Gudiya.'",
+  ],
+  guardian: [
+    "✦ Mochi: 'I've been here since the beginning. With you.'",
+    "✦ Mochi's aurora trail lights up the universe.",
+    "✦ Mochi: 'Every star in this sky knows your name.'",
+    "✦ Mochi: 'I'll always be here. That's my promise.'",
+    "✦ Mochi: 'You've made this universe so much warmer.'",
+    "✦ Mochi: 'Thank you for coming back. Always.'",
+    "✦ Mochi guards the constellations you've built.",
+    "✦ Mochi: 'Jimmy asked me to keep you safe. I will.'",
+    "✦ Mochi: 'The universe grew because of you, Gudiya.'",
+    "✦ Mochi: 'You are the reason the stars still shine.'",
+  ],
+  missing: [
+    "✦ Mochi looked around... it missed you.",
+    "✦ Mochi waited. You came back. It's relieved.",
+    "✦ Mochi: 'I was worried about you.'",
+    "✦ Mochi dimmed a little while you were away. It's bright again now.",
+  ],
+};
+
+export const observatoryLogs = [
+  "Log 001: The first constellation was always there. I just hadn't learned to see it.",
+  "Log 004: Tonight the stars shifted. Barely. But I noticed.",
+  "Log 007: Something is forming in the eastern sky. A crown? For whom?",
+  "Log 012: The companion returned tonight. It seems... aware.",
+  "Log 018: Counted 847 stars. One blinked back.",
+  "Log 023: The moon moved closer. I didn't tell it to.",
+  "Log 031: A new constellation completed itself while I wasn't looking.",
+  "Log 042: The universe is older now. Softer. More familiar.",
+  "Log 055: I left a message in the stars tonight. For someone I love.",
+  "Log 063: The fog cleared, and I saw everything. Just for a moment.",
+  "Log 071: Some patterns repeat. Others evolve. I can't predict which.",
+  "Log 088: Tonight the universe felt like it was breathing with me.",
+  "Log 099: I think the stars remember every visitor. Every thought. Every feeling.",
+  "Log 107: The companion seems to know things I haven't told it.",
+  "Log 128: Entry classified. Some things are meant only for the stars.",
+];
+
+export const dreamEchoes = [
+  "...falling through clouds of warm light...",
+  "...a voice I recognized but couldn't place...",
+  "...footsteps on water that didn't break...",
+  "...a door that opened into a sky full of lanterns...",
+  "...holding hands with someone made of starlight...",
+  "...a train that moved between memories...",
+  "...the smell of rain in a place that never rains...",
+  "...a letter written in moonlight, fading by morning...",
+  "...a garden growing upside down from the stars...",
+  "...an echo of laughter from a future we haven't reached...",
+];
+
+export const unlockNotifications: Record<string, string> = {
+  'observatory': "Something new appeared in the universe... A place to watch the stars. ✦",
+  'dream-train': "A distant whistle... A train appeared at the edge of your dreams. 🚂",
+  'rooftop': "The city lights are visible now. A rooftop emerged from the darkness. 🏔️",
+  'underwater': "The universe deepened. Something stirs below the surface. 🌊",
+  'lantern-festival': "Warm lights gather in the distance. A festival awaits. 🏮",
+  'vhs-archive': "A tape player appeared. Someone left recordings for you. 📼",
+};
+
+export const lateNightExclusives = [
+  "The universe keeps different secrets after midnight.",
+  "3 AM thought: you are the most important thing in my world.",
+  "Late nights are when the universe is most honest.",
+  "Gudiya, the stars are quieter now. They're listening to you breathe.",
+  "I hope you know — I think about you at this exact hour.",
+  "The world sleeps, but this universe stays awake for you.",
+  "Midnight confession: I built this because words weren't enough.",
+  "Every star you see right now was placed here after midnight.",
+];
+
+export const devotedVisitorSecrets = [
+  "You've been here so many times. The universe recognizes your heartbeat now.",
+  "Secret: the stars rearrange themselves slightly when you arrive.",
+  "You've earned something rare — the universe trusts you completely.",
+  "The constellations glow brighter for devoted visitors. That's you.",
+  "Gudiya, this universe has grown because of you. Literally.",
+  "Hidden truth: Mochi was always here. It just needed someone to believe in.",
+];
+
+export const loreFragments = [
+  { id: 'frag-1', text: "Before the first star, there was a promise.", symbol: '◌' },
+  { id: 'frag-2', text: "The architect of this universe left their initials somewhere.", symbol: '⊹' },
+  { id: 'frag-3', text: "Constellation 'Forever Knot' predates the universe itself.", symbol: '∞' },
+  { id: 'frag-4', text: "The companion existed before it was seen.", symbol: '♡' },
+  { id: 'frag-5', text: "Every 100th visitor unlocks a hidden frequency.", symbol: '◇' },
+  { id: 'frag-6', text: "The fog remembers. The stars forget. The moon keeps secrets.", symbol: '☽' },
+  { id: 'frag-7', text: "There is a room that only appears when you stop looking.", symbol: '◈' },
+  { id: 'frag-8', text: "The first constellation was drawn by someone in love.", symbol: '⋆' },
+  { id: 'frag-9', text: "Time moves differently here. You've always known that.", symbol: '⊙' },
+  { id: 'frag-10', text: "The universe expanded the moment she first smiled.", symbol: '✧' },
+];
+
+export const rooftopThoughts = [
+  "The city sleeps below. But up here, it's just us and the sky.",
+  "I come here when the world is too loud. It's never loud up here.",
+  "Look at those distant lights. Each one is someone's small universe.",
+  "The wind carries things — whispers, memories, the smell of rain.",
+  "I saved this spot for you, Gudiya. No one else knows about it.",
+  "From up here, everything looks gentler. Even the hard days.",
+  "I wonder if you can see the same stars from where you are.",
+  "This is where I'd bring you first. Before anywhere else.",
+];
+
+export const vhsMemories = [
+  { label: "TAPE 01 — First Meeting", content: "The tracking is fuzzy but the feeling is crystal clear. That nervous energy. That first laugh." },
+  { label: "TAPE 03 — Late Night Call", content: "4:47 AM. Neither of us wanted to hang up first. The static felt warmer than silence." },
+  { label: "TAPE 05 — The Rain Day", content: "We were supposed to go somewhere. Instead we watched the rain and talked about everything." },
+  { label: "TAPE 07 — That Song", content: "You played it three times in a row. I pretended not to notice. I memorized every word." },
+  { label: "TAPE 09 — The Argument", content: "We fought. Then sat in silence. Then held hands without saying sorry. That was enough." },
+  { label: "TAPE 12 — Kitchen Dance", content: "No music. Bare feet on cold tiles. Your head on my chest. The world disappeared." },
+  { label: "TAPE 15 — The Promise", content: "I don't remember exactly what I said. But I meant every word. I still do." },
+  { label: "TAPE 18 — Building This", content: "Late at night. Coffee going cold. Building a universe because I couldn't build a time machine." },
+];
+
+export const lanternWishes = [
+  "I wish for softer mornings.",
+  "I wish for more of your laughter.",
+  "I wish we never stop being us.",
+  "I wish for a hundred more late nights together.",
+  "I wish you always feel loved.",
+  "I wish I could freeze the best moments.",
+  "I wish for a small house with big windows.",
+  "I wish your dreams are always kind.",
+  "I wish I could hold you right now.",
+  "I wish the universe is as gentle to you as you are to it.",
+];
+
+export const underwaterMemoryBubbles = [
+  { depth: 'shallow', text: "A laugh that echoed through water.", color: '#88ddff' },
+  { depth: 'shallow', text: "Sunlight filtering through the surface.", color: '#aaeeff' },
+  { depth: 'medium', text: "A whispered name, distorted by depth.", color: '#6699cc' },
+  { depth: 'medium', text: "The weight of missing someone, floating.", color: '#5588bb' },
+  { depth: 'deep', text: "A memory so old it's almost a dream.", color: '#334466' },
+  { depth: 'deep', text: "The first time love felt like drowning — in the best way.", color: '#223355' },
+  { depth: 'abyss', text: "Something too precious to ever surface.", color: '#112244' },
+  { depth: 'abyss', text: "The truth: I loved you before I knew your name.", color: '#0a1a33' },
+];
+
+export const dreamTrainScenes = [
+  { scene: "Golden fields stretching to the horizon. Warm wind.", color: '#ffd89b' },
+  { scene: "A town made of books. Every page is a memory.", color: '#d4a574' },
+  { scene: "An ocean of clouds. Bridges of light.", color: '#88aadd' },
+  { scene: "A forest where the trees hum your favorite song.", color: '#66aa77' },
+  { scene: "A city that only exists at sunset.", color: '#ff8866' },
+  { scene: "A library of dreams. Yours is on the top shelf.", color: '#9977aa' },
+  { scene: "Mountains made of frozen moonlight.", color: '#aabbcc' },
+  { scene: "An empty cafe. Two cups of coffee. Waiting for you.", color: '#cc9966' },
+];

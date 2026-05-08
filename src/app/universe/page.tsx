@@ -1,9 +1,13 @@
 'use client';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MoodType, moodConfig, midnightMessages } from '@/lib/data';
+import { MoodType, moodConfig, unlockNotifications } from '@/lib/data';
 import { useHasMounted, useMousePosition } from '@/lib/hooks';
-import { isAfterMidnight, recordMood, loadState, pickRandom } from '@/lib/engine';
+import {
+  isAfterMidnight, recordMood, recordStarClick, recordTimeSpent,
+  loadState, saveState, pickRandom, getUnlockedRooms, getNewlyUnlockedRooms,
+  getAtmosphereModifier, UnlockableRoom,
+} from '@/lib/engine';
 
 import StarField from '@/components/StarField';
 import ParticleSystem from '@/components/ParticleSystem';
@@ -22,6 +26,17 @@ import FutureMessages from '@/components/FutureMessages';
 import CozyRoom from '@/components/CozyRoom';
 import Modal from '@/components/ui/Modal';
 
+// Phase 2 imports
+import UniverseEvents from '@/components/UniverseEvents';
+import Companion from '@/components/Companion';
+import LoreFragments from '@/components/LoreFragments';
+import Observatory from '@/components/Observatory';
+import DreamTrain from '@/components/DreamTrain';
+import Rooftop from '@/components/Rooftop';
+import UnderwaterMemories from '@/components/UnderwaterMemories';
+import LanternFestival from '@/components/LanternFestival';
+import VHSArchive from '@/components/VHSArchive';
+
 export default function UniversePage() {
   const mounted = useHasMounted();
   const mouse = useMousePosition();
@@ -39,6 +54,17 @@ export default function UniversePage() {
   const [showCozyRoom, setShowCozyRoom] = useState(false);
   const [showNav, setShowNav] = useState(false);
 
+  // Phase 2 modal states
+  const [showObservatory, setShowObservatory] = useState(false);
+  const [showDreamTrain, setShowDreamTrain] = useState(false);
+  const [showRooftop, setShowRooftop] = useState(false);
+  const [showUnderwater, setShowUnderwater] = useState(false);
+  const [showLanternFest, setShowLanternFest] = useState(false);
+  const [showVHS, setShowVHS] = useState(false);
+  const [unlockedRooms, setUnlockedRooms] = useState<UnlockableRoom[]>([]);
+  const [unlockNotification, setUnlockNotification] = useState<string | null>(null);
+  const sessionStart = useRef(Date.now());
+
   // Entry animation
   useEffect(() => {
     if (mounted) setTimeout(() => setEntered(true), 300);
@@ -50,6 +76,30 @@ export default function UniversePage() {
     if (isAfterMidnight()) {
       setMood('sleepy');
     }
+
+    // Check for unlocked rooms
+    const state = loadState();
+    const newUnlocks = getNewlyUnlockedRooms(state);
+    if (newUnlocks.length > 0) {
+      // Show notification for first new unlock
+      const firstUnlock = newUnlocks[0];
+      state.roomsDiscovered.push(firstUnlock.id);
+      saveState(state);
+      setTimeout(() => {
+        setUnlockNotification(unlockNotifications[firstUnlock.id] || 'Something new appeared...');
+        setTimeout(() => setUnlockNotification(null), 8000);
+      }, 10000);
+    }
+    setUnlockedRooms(getUnlockedRooms(state));
+
+    // Session time tracking
+    return () => {
+      const elapsed = Math.floor((Date.now() - sessionStart.current) / 1000);
+      if (elapsed > 10) {
+        const s = loadState();
+        recordTimeSpent(s, elapsed);
+      }
+    };
   }, [mounted]);
 
   // Idle detection — universe goes into dreamy mode after 60s of no movement
@@ -79,6 +129,21 @@ export default function UniversePage() {
 
   const handleStarClick = useCallback((content: { text: string; type: string }) => {
     setStarModal(content);
+    // Track star clicks for progression
+    const state = loadState();
+    recordStarClick(state);
+    // Re-check unlocks
+    const newUnlocks = getNewlyUnlockedRooms(state);
+    if (newUnlocks.length > 0) {
+      const firstUnlock = newUnlocks[0];
+      state.roomsDiscovered.push(firstUnlock.id);
+      saveState(state);
+      setTimeout(() => {
+        setUnlockNotification(unlockNotifications[firstUnlock.id] || 'Something new appeared...');
+        setTimeout(() => setUnlockNotification(null), 8000);
+      }, 2000);
+      setUnlockedRooms(getUnlockedRooms(state));
+    }
   }, []);
 
   const config = moodConfig[mood];
@@ -286,6 +351,7 @@ export default function UniversePage() {
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               transition={{ duration: 0.3 }}
             >
+              {/* Core rooms */}
               {[
                 { label: 'Open When Letters', emoji: '💌', action: () => setShowLetters(true) },
                 { label: 'Dream Journal', emoji: '📖', action: () => setShowDreams(true) },
@@ -293,7 +359,7 @@ export default function UniversePage() {
                 { label: 'The Cozy Room', emoji: '🏠', action: () => setShowCozyRoom(true) },
               ].map((item, i) => (
                 <motion.button
-                  key={i}
+                  key={`core-${i}`}
                   onClick={() => { item.action(); setShowNav(false); }}
                   className="w-full flex items-center gap-3 px-3 py-3 sm:py-2.5 rounded-xl text-sm text-white/50 hover:text-white/80 hover:bg-white/5 font-light transition-all duration-200 text-left"
                   whileHover={{ x: 4 }}
@@ -303,6 +369,36 @@ export default function UniversePage() {
                   <span>{item.label}</span>
                 </motion.button>
               ))}
+
+              {/* Unlocked rooms divider + items */}
+              {unlockedRooms.length > 0 && (
+                <div className="border-t border-white/5 my-1 pt-1">
+                  {unlockedRooms.map((room) => {
+                    const roomActions: Record<string, () => void> = {
+                      'observatory': () => setShowObservatory(true),
+                      'dream-train': () => setShowDreamTrain(true),
+                      'rooftop': () => setShowRooftop(true),
+                      'underwater': () => setShowUnderwater(true),
+                      'lantern-festival': () => setShowLanternFest(true),
+                      'vhs-archive': () => setShowVHS(true),
+                    };
+                    return (
+                      <motion.button
+                        key={room.id}
+                        onClick={() => { roomActions[room.id]?.(); setShowNav(false); }}
+                        className="w-full flex items-center gap-3 px-3 py-3 sm:py-2.5 rounded-xl text-sm text-white/50 hover:text-white/80 hover:bg-white/5 font-light transition-all duration-200 text-left"
+                        whileHover={{ x: 4 }}
+                        whileTap={{ scale: 0.97 }}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                      >
+                        <span>{room.emoji}</span>
+                        <span>{room.label}</span>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
@@ -345,11 +441,41 @@ export default function UniversePage() {
         )}
       </Modal>
 
-      {/* Sub-experiences */}
+      {/* Sub-experiences — Core */}
       <OpenWhenLetters isOpen={showLetters} onClose={() => setShowLetters(false)} />
       <DreamJournal isOpen={showDreams} onClose={() => setShowDreams(false)} />
       <FutureMessages isOpen={showFuture} onClose={() => setShowFuture(false)} />
       <CozyRoom isOpen={showCozyRoom} onClose={() => setShowCozyRoom(false)} />
+
+      {/* Sub-experiences — Phase 2 Unlockable Rooms */}
+      <Observatory isOpen={showObservatory} onClose={() => setShowObservatory(false)} />
+      <DreamTrain isOpen={showDreamTrain} onClose={() => setShowDreamTrain(false)} />
+      <Rooftop isOpen={showRooftop} onClose={() => setShowRooftop(false)} />
+      <UnderwaterMemories isOpen={showUnderwater} onClose={() => setShowUnderwater(false)} />
+      <LanternFestival isOpen={showLanternFest} onClose={() => setShowLanternFest(false)} />
+      <VHSArchive isOpen={showVHS} onClose={() => setShowVHS(false)} />
+
+      {/* Phase 2 Living Systems */}
+      <UniverseEvents />
+      <Companion />
+      <LoreFragments />
+
+      {/* Unlock notification */}
+      <AnimatePresence>
+        {unlockNotification && (
+          <motion.div
+            className="fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-50 max-w-[85vw] sm:max-w-sm"
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="glass-strong rounded-2xl px-5 py-3 text-center glow-soft border border-white/10">
+              <p className="text-xs sm:text-sm text-white/70 font-light font-serif italic">{unlockNotification}</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Bottom hint — hidden on mobile to reduce clutter */}
       <motion.p
