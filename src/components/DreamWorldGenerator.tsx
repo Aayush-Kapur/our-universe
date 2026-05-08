@@ -199,12 +199,14 @@ export default function DreamWorldGenerator({ isOpen, onClose }: DreamWorldGener
                     top: `${20 + (i * 20) % 50}%`,
                   }}
                   animate={{
-                    y: [-5, 5, -5],
-                    opacity: [0.1, 0.2, 0.1],
+                    y: [0, 8],
+                    opacity: [0.1, 0.2],
                   }}
                   transition={{
                     duration: 5 + i * 2,
                     repeat: Infinity,
+                    repeatType: 'reverse' as const,
+                    ease: 'easeInOut',
                     delay: i,
                   }}
                 >
