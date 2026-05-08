@@ -224,3 +224,74 @@ html, body {
   80% { transform: translate(3%, -3%); }
   90% { transform: translate(-1%, 1%); }
 }
+
+/* === MOBILE-FIRST OPTIMIZATIONS === */
+
+/* Viewport lock for universe */
+.universe-viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  -webkit-overflow-scrolling: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+/* Safe area support */
+.safe-pad-top { padding-top: env(safe-area-inset-top, 0px); }
+.safe-pad-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Touch targets */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Scroll lock when modals open */
+.scroll-lock {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-shimmer,
+  .animate-pulse-glow,
+  .animate-breathe,
+  .animate-twinkle,
+  .animate-drift,
+  .animate-firefly {
+    animation: none !important;
+  }
+}
+
+/* Mobile glass optimization — lighter blur on mobile */
+@media (max-width: 768px) {
+  .glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .glass-strong {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .film-grain {
+    display: none;
+  }
+}
+
+/* Mobile hover fix — prevent sticky hover states */
+@media (hover: none) {
+  button:hover,
+  a:hover {
+    opacity: inherit !important;
+  }
+}
+
+/* iOS-safe full height */
+.full-dvh {
+  height: 100dvh;
+}

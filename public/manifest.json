@@ -2,11 +2,12 @@
   "name": "Our Universe",
   "short_name": "Our Universe",
   "description": "A living emotional universe, made for you.",
-  "start_url": "/",
+  "start_url": "/universe",
   "display": "standalone",
   "background_color": "#050510",
   "theme_color": "#0a0a1a",
   "orientation": "portrait-primary",
+  "categories": ["entertainment", "lifestyle"],
   "icons": [
     {
       "src": "/icon-192.png",
@@ -19,6 +20,13 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Enter Universe",
+      "url": "/universe",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

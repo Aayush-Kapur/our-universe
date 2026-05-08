@@ -140,6 +140,12 @@ export interface UniverseState {
   loreFragmentsFound: string[];
   lanternsReleased: number;
   observatoryVisits: number;
+
+  // Phase 3
+  lastTarotPull: string;             // YYYY-MM-DD of last tarot pull
+  collectedTarot: string[];          // collected tarot card IDs
+  dreamWorldsVisited: number;
+  fogWindowDraws: number;
 }
 
 function defaultState(): UniverseState {
@@ -178,6 +184,12 @@ function defaultState(): UniverseState {
     loreFragmentsFound: [],
     lanternsReleased: 0,
     observatoryVisits: 0,
+
+    // Phase 3 defaults
+    lastTarotPull: '',
+    collectedTarot: [],
+    dreamWorldsVisited: 0,
+    fogWindowDraws: 0,
   };
 }
 

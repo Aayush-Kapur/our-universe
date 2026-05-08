@@ -37,6 +37,12 @@ import UnderwaterMemories from '@/components/UnderwaterMemories';
 import LanternFestival from '@/components/LanternFestival';
 import VHSArchive from '@/components/VHSArchive';
 
+// Phase 3 imports
+import DreamWorldGenerator from '@/components/DreamWorldGenerator';
+import EmotionalTarot from '@/components/EmotionalTarot';
+import FogWindow from '@/components/FogWindow';
+import JimmyFM from '@/components/JimmyFM';
+
 export default function UniversePage() {
   const mounted = useHasMounted();
   const mouse = useMousePosition();
@@ -64,6 +70,11 @@ export default function UniversePage() {
   const [unlockedRooms, setUnlockedRooms] = useState<UnlockableRoom[]>([]);
   const [unlockNotification, setUnlockNotification] = useState<string | null>(null);
   const sessionStart = useRef(Date.now());
+
+  // Phase 3 modal states
+  const [showDreamWorld, setShowDreamWorld] = useState(false);
+  const [showTarot, setShowTarot] = useState(false);
+  const [showFogWindow, setShowFogWindow] = useState(false);
 
   // Entry animation
   useEffect(() => {
@@ -357,6 +368,9 @@ export default function UniversePage() {
                 { label: 'Dream Journal', emoji: '📖', action: () => setShowDreams(true) },
                 { label: 'Future Messages', emoji: '🔮', action: () => setShowFuture(true) },
                 { label: 'The Cozy Room', emoji: '🏠', action: () => setShowCozyRoom(true) },
+                { label: 'Dream Worlds', emoji: '🌌', action: () => setShowDreamWorld(true) },
+                { label: 'Tarot Reading', emoji: '🃏', action: () => setShowTarot(true) },
+                { label: 'Fog Window', emoji: '🌫️', action: () => setShowFogWindow(true) },
               ].map((item, i) => (
                 <motion.button
                   key={`core-${i}`}
@@ -455,10 +469,16 @@ export default function UniversePage() {
       <LanternFestival isOpen={showLanternFest} onClose={() => setShowLanternFest(false)} />
       <VHSArchive isOpen={showVHS} onClose={() => setShowVHS(false)} />
 
-      {/* Phase 2 Living Systems */}
+      {/* Phase 3 Rooms */}
+      <DreamWorldGenerator isOpen={showDreamWorld} onClose={() => setShowDreamWorld(false)} />
+      <EmotionalTarot isOpen={showTarot} onClose={() => setShowTarot(false)} />
+      <FogWindow isOpen={showFogWindow} onClose={() => setShowFogWindow(false)} />
+
+      {/* Living Systems */}
       <UniverseEvents />
       <Companion />
       <LoreFragments />
+      <JimmyFM />
 
       {/* Unlock notification */}
       <AnimatePresence>

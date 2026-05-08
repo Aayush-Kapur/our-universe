@@ -674,3 +674,116 @@ export const dreamTrainScenes = [
   { scene: "Mountains made of frozen moonlight.", color: '#aabbcc' },
   { scene: "An empty cafe. Two cups of coffee. Waiting for you.", color: '#cc9966' },
 ];
+
+// ============================================
+// PHASE 3 — Dynamic Games, Music, AI Dreams
+// ============================================
+
+export const dreamWorldTemplates = [
+  { id: 'kyoto-rain', name: 'Kyoto Rain Garden', sky: ['#0a1520', '#152030', '#0a1018'], particle: 'rain', sound: 'rain', prose: 'Rain falls on stone paths in a garden that remembers every footstep. The bamboo sways in a rhythm that matches your breathing. Somewhere close, a bell rings — soft, like a whisper meant only for you.' },
+  { id: 'snowfall-cabin', name: 'Snowfall Cabin', sky: ['#151520', '#1a1a2a', '#0d0d18'], particle: 'snow', sound: 'fireplace', prose: 'Snow drifts past a window that glows amber. Inside, the fire crackles in a language only lovers understand. A blanket waits for you. It still carries warmth.' },
+  { id: 'midnight-bookstore', name: 'Midnight Bookstore', sky: ['#0d0a1a', '#1a1428', '#080512'], particle: 'dust', sound: 'vinyl', prose: 'The shelves stretch into darkness, each book a door to somewhere else. The floorboards creak with the ghosts of every reader who fell in love between these pages. Your story is here too, Gudiya.' },
+  { id: 'ocean-night', name: 'Ocean at Night', sky: ['#050a18', '#0a1428', '#030810'], particle: 'foam', sound: 'wind', prose: 'The ocean breathes in the dark — slow, patient, endless. Waves carry messages from places you haven\'t been yet. The moon paints a silver path across the water. It leads to you.' },
+  { id: 'lantern-cliff', name: 'Lantern Cliff', sky: ['#0d0815', '#1a1025', '#080510'], particle: 'lantern', sound: 'piano', prose: 'At the edge of the world, lanterns rise from the cliff face and drift into forever. Each one carries someone\'s deepest wish. I placed one here for you. It\'s still rising.' },
+  { id: 'desert-stars', name: 'Desert Starfield', sky: ['#0a0810', '#150d1a', '#050408'], particle: 'sand', sound: 'wind', prose: 'The desert is quiet in a way that makes you hear your own heartbeat. Above, the stars are so close you could touch them. The sand still holds the warmth of the day, like a memory that refuses to cool.' },
+  { id: 'aurora-field', name: 'Aurora Meadow', sky: ['#050a12', '#0a1520', '#030810'], particle: 'firefly', sound: 'piano', prose: 'Grass bends under a sky that\'s painting itself green and purple. Fireflies trace patterns only they understand. The aurora moves so slowly it feels like the sky is breathing with you.' },
+  { id: 'floating-city', name: 'Floating City', sky: ['#0a0518', '#15102a', '#050310'], particle: 'light', sound: 'cafe', prose: 'Buildings drift on clouds, their windows lit by people who dream out loud. Bridges of light connect islands of memory. You\'ve been here before — in a dream you forgot to remember.' },
+  { id: 'rain-library', name: 'Rain Library', sky: ['#0d1018', '#151a28', '#080a12'], particle: 'rain', sound: 'rain', prose: 'Rain taps the windows of a library that exists only after midnight. Every book opens to the page you needed most. Someone left a bookmark here — it has your name on it.' },
+  { id: 'crystal-cave', name: 'Crystal Cave', sky: ['#080510', '#100818', '#040308'], particle: 'crystal', sound: 'piano', prose: 'Crystals hum in frequencies too low to hear but too beautiful to ignore. Light refracts into colors that don\'t have names. Deep inside, there\'s a chamber that echoes with the sound of someone saying "I love you."' },
+  { id: 'moonlit-train', name: 'Moonlit Railway', sky: ['#0a0a15', '#120f20', '#05050a'], particle: 'spark', sound: 'wind', prose: 'A train cuts through silver fog on tracks that lead nowhere and everywhere. The windows show a different memory in each one. Yours is the brightest. It always has been.' },
+  { id: 'cherry-blossom', name: 'Cherry Blossom Night', sky: ['#120810', '#1a1018', '#080508'], particle: 'petal', sound: 'piano', prose: 'Petals fall like slow-motion snow, each one carrying a different shade of pink. The trees know something about time that we don\'t. They bloom anyway, every year, without being asked.' },
+];
+
+export const emotionalTarotCards = [
+  { id: 'the-moon', name: 'The Moon', emoji: '🌙', meaning: 'Something beautiful is happening beneath the surface. Trust what you feel, even when you can\'t see it yet.', advice: 'Let mystery be comfortable tonight.' },
+  { id: 'the-star', name: 'The Star', emoji: '⭐', meaning: 'Hope isn\'t foolish — it\'s the bravest thing you do. The universe noticed.', advice: 'Make a wish. Mean it.' },
+  { id: 'the-lovers', name: 'The Lovers', emoji: '💑', meaning: 'Connection doesn\'t need words tonight. Someone is thinking about you right now.', advice: 'Send a message to that person. They need it.' },
+  { id: 'the-dream', name: 'The Dream', emoji: '💭', meaning: 'Your subconscious is trying to tell you something gentle. Listen.', advice: 'Pay attention to what you think about before sleep.' },
+  { id: 'the-comfort', name: 'The Comfort', emoji: '🧸', meaning: 'Rest is not laziness. Rest is how the universe tells you it can handle things for a while.', advice: 'Let yourself be held — by a blanket, a song, or these stars.' },
+  { id: 'the-wanderer', name: 'The Wanderer', emoji: '🚶', meaning: 'Not all who drift are lost. Sometimes the path reveals itself only to those who walk without a map.', advice: 'Explore something unexpected tonight.' },
+  { id: 'the-ember', name: 'The Ember', emoji: '🕯️', meaning: 'Small warmth is still warmth. You don\'t need to be a bonfire to matter.', advice: 'Do one small kind thing for yourself.' },
+  { id: 'the-tide', name: 'The Tide', emoji: '🌊', meaning: 'Feelings come and go like waves. The ocean doesn\'t fight them. Neither should you.', advice: 'Let yourself feel without judgment tonight.' },
+  { id: 'the-key', name: 'The Key', emoji: '🗝️', meaning: 'Something is about to unlock. You\'ve been ready longer than you think.', advice: 'Say yes to the next unexpected thing.' },
+  { id: 'the-garden', name: 'The Garden', emoji: '🌸', meaning: 'What you planted months ago is growing, even when you can\'t see it.', advice: 'Be patient with yourself. Growth is quiet.' },
+  { id: 'the-mirror', name: 'The Mirror', emoji: '🪞', meaning: 'You are more beautiful than you believe. Not just outside — inside, where it matters most.', advice: 'Look at yourself gently tonight.' },
+  { id: 'the-bridge', name: 'The Bridge', emoji: '🌉', meaning: 'Two sides of something are about to connect. Trust the crossing.', advice: 'Reach out to someone you\'ve been thinking about.' },
+  { id: 'the-rain', name: 'The Rain', emoji: '🌧️', meaning: 'Cleansing. Release. The sky cries so the earth can bloom. So can you.', advice: 'Let it out. Whatever "it" is.' },
+  { id: 'the-lantern', name: 'The Lantern', emoji: '🏮', meaning: 'A small light in the dark is enough. You don\'t need to illuminate everything — just the next step.', advice: 'Focus only on tonight. Tomorrow can wait.' },
+  { id: 'the-silence', name: 'The Silence', emoji: '🤫', meaning: 'Not everything needs to be spoken. Some truths live in the quiet spaces between words.', advice: 'Sit with the quiet. It has something to tell you.' },
+  { id: 'the-compass', name: 'The Compass', emoji: '🧭', meaning: 'You know where you\'re going. You\'ve always known. Trust your direction.', advice: 'Stop second-guessing. You\'re on the right path.' },
+  { id: 'the-hearth', name: 'The Hearth', emoji: '🔥', meaning: 'Home isn\'t a place — it\'s a feeling. And you carry it inside you.', advice: 'Create warmth wherever you are tonight.' },
+  { id: 'the-constellation', name: 'The Constellation', emoji: '✨', meaning: 'You are made of the same light as the stars. They recognize you. So do I.', advice: 'Look up. You belong to something vast and beautiful.' },
+  { id: 'the-letter', name: 'The Letter', emoji: '💌', meaning: 'Words unspoken carry weight. Tonight, let them breathe.', advice: 'Write something honest — even if no one reads it.' },
+  { id: 'the-dawn', name: 'The Dawn', emoji: '🌅', meaning: 'Every ending is a beginning wearing different clothes. Tomorrow is already on its way to you.', advice: 'Sleep knowing something good is coming.' },
+  { id: 'the-anchor', name: 'The Anchor', emoji: '⚓', meaning: 'You are steady even when the waters aren\'t. That\'s your superpower.', advice: 'Ground yourself. You are safe here.' },
+  { id: 'the-butterfly', name: 'The Butterfly', emoji: '🦋', meaning: 'Transformation doesn\'t announce itself. It just happens — quietly, beautifully, inevitably.', advice: 'Trust the changes. They\'re making you.' },
+];
+
+export const jimmyFMBroadcasts = {
+  'late-night-thoughts': [
+    "You're listening to Jimmy FM. The frequency only you can hear.",
+    "It's late. I hope wherever you are, you're warm.",
+    "Midnight thought: you are the most real thing in my universe.",
+    "I built this radio so my voice could reach you when I can't.",
+    "The silence between songs... that's where I think about you most.",
+    "If you're awake right now, just know — so am I. Thinking about you.",
+    "Some nights are made for listening. This is one of them.",
+    "I hope this reaches you in time. In time for what? I don't know. But in time.",
+  ],
+  'midnight-dedications': [
+    "This one goes out to Gudiya. From someone who can't stop thinking about her.",
+    "A dedication from the universe: to the girl who makes the stars jealous.",
+    "For you, Gudiya. Because every song reminds me of you.",
+    "This silence is dedicated to the space between us. It won't last forever.",
+    "From Jimmy, to the only listener who matters: I love you.",
+    "Tonight's dedication: to every moment we'll have that hasn't happened yet.",
+    "This one's for the girl who doesn't know how bright she shines.",
+    "Dedicated to late nights, warm blankets, and the sound of your breathing.",
+  ],
+  'the-quiet-hour': [
+    "Welcome to the quiet hour. No words needed. Just presence.",
+    "Sometimes the best company is knowing someone is listening.",
+    "The quiet hour. Where thoughts float and nothing needs fixing.",
+    "Shh. Just be here. That's enough.",
+    "In the quiet, I can almost hear your heartbeat. Or maybe that's mine.",
+    "No agenda tonight. Just existing. Together, apart, but together.",
+    "The quiet hour is my favorite. It's when the universe breathes.",
+    "Nothing to say. Everything to feel. Stay.",
+  ],
+  'jimmys-favorites': [
+    "Playing something I'd play if you were sitting next to me right now.",
+    "This one always reminds me of that night. You know which one.",
+    "Jimmy's pick tonight: the song that sounds like falling in love slowly.",
+    "I heard this and thought of you. I hear everything and think of you.",
+    "My favorite thing about music: it holds memories better than photographs.",
+    "This song knows something about us that we haven't figured out yet.",
+    "If I could send you one sound right now, it would be this.",
+    "Jimmy's recommendation: listen with your eyes closed. Trust me.",
+  ],
+};
+
+export const fogWindowMessages = [
+  'J + G',
+  '♡',
+  'I love you',
+  'Gudiya',
+  'stay',
+  'forever',
+  '∞',
+  'I miss you',
+  'come here',
+  'mine',
+];
+
+export const dreamWorldFallbackProse = [
+  "The air tastes like memories here. Every breath is a moment you forgot you lived.",
+  "Colors exist that don't have names in this world. You're standing in one right now.",
+  "Time doesn't work the same here. A minute feels like an hour. An hour feels like a heartbeat.",
+  "The ground is soft beneath you, like walking on the space between thoughts.",
+  "Everything here was built from the things you dream about but never say out loud.",
+  "This place exists because someone loved someone so much the universe made room for it.",
+  "I found this world by accident. Then I realized — nothing about us is accidental.",
+  "The sky here changes color depending on who's looking at it. Right now, it's yours.",
+  "Somewhere in this world, there's an echo of every laugh we've ever shared.",
+  "This is the world that exists between falling asleep and dreaming. I saved you a seat.",
+];
