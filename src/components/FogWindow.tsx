@@ -46,14 +46,9 @@ export default function FogWindow({ isOpen, onClose }: FogWindowProps) {
     ctx.fillStyle = 'rgba(180, 200, 220, 0.35)';
     ctx.fillRect(0, 0, rect.width, rect.height);
 
-    // Pre-draw a faint message that slowly appears
+    // Initial wait before starting condensation drops
     setTimeout(() => {
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.font = 'italic 24px Playfair Display, serif';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(0,0,0,0.12)';
-      ctx.fillText(preMessage, rect.width / 2, rect.height / 2);
-      ctx.globalCompositeOperation = 'source-over';
+      // Just waiting
     }, 3000);
 
     // Condensation droplets
@@ -197,6 +192,18 @@ export default function FogWindow({ isOpen, onClose }: FogWindowProps) {
           />
         ))}
 
+        {/* Hidden message revealed by erasing fog */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+          <motion.p
+            className="text-2xl sm:text-3xl font-serif italic text-white/40 text-glow-strong"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 2, duration: 3 }}
+          >
+            {preMessage}
+          </motion.p>
+        </div>
+
         {/* Fog overlay canvas */}
         <canvas
           ref={fogRef}
@@ -211,9 +218,9 @@ export default function FogWindow({ isOpen, onClose }: FogWindowProps) {
         />
 
         {/* Window frame */}
-        <div className="absolute inset-0 pointer-events-none border-4 border-white/3 rounded-xl" />
-        <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/3 pointer-events-none" />
-        <div className="absolute top-1/2 left-0 right-0 h-px bg-white/3 pointer-events-none" />
+        <div className="absolute inset-0 pointer-events-none border-4 border-white/3 rounded-xl z-10" />
+        <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/3 pointer-events-none z-10" />
+        <div className="absolute top-1/2 left-0 right-0 h-px bg-white/3 pointer-events-none z-10" />
       </div>
 
       <p className="text-[10px] text-white/15 text-center">

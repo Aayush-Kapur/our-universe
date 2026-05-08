@@ -72,10 +72,10 @@ export default function LoreFragments() {
             <motion.div
               className="relative"
               animate={{
-                rotate: [0, 5, -5, 0],
-                y: [-2, 2, -2],
+                rotate: [0, 5],
+                y: [0, 4],
               }}
-              transition={{ duration: 6, repeat: Infinity }}
+              transition={{ duration: 3, repeat: Infinity, repeatType: 'reverse' as const, ease: 'easeInOut' }}
             >
               {/* Symbol glow */}
               <div

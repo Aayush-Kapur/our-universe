@@ -89,8 +89,8 @@ export default function EmotionalTarot({ isOpen, onClose }: EmotionalTarotProps)
               <div className="text-center">
                 <motion.div
                   className="text-4xl mb-2"
-                  animate={{ rotate: [0, 5, -5, 0], scale: [1, 1.05, 1] }}
-                  transition={{ duration: 4, repeat: Infinity }}
+                  animate={{ rotate: [0, 5] }}
+                  transition={{ duration: 2, repeat: Infinity, repeatType: 'reverse' as const, ease: 'easeInOut' }}
                 >
                   ✦
                 </motion.div>
@@ -100,8 +100,8 @@ export default function EmotionalTarot({ isOpen, onClose }: EmotionalTarotProps)
                     <motion.div
                       key={i}
                       className="w-1 h-1 rounded-full bg-white/15"
-                      animate={{ opacity: [0.1, 0.4, 0.1] }}
-                      transition={{ duration: 2, delay: i * 0.5, repeat: Infinity }}
+                      animate={{ opacity: [0.1, 0.4] }}
+                      transition={{ duration: 1, delay: i * 0.5, repeat: Infinity, repeatType: 'reverse' as const, ease: 'easeInOut' }}
                     />
                   ))}
                 </div>
@@ -122,7 +122,7 @@ export default function EmotionalTarot({ isOpen, onClose }: EmotionalTarotProps)
               <motion.div
                 className="text-5xl mb-3"
                 initial={{ scale: 0 }}
-                animate={flipped ? { scale: 1, rotate: [0, 10, -10, 0] } : {}}
+                animate={flipped ? { scale: 1 } : {}}
                 transition={{ delay: 0.4, duration: 0.6, type: 'spring' }}
               >
                 {card.emoji}

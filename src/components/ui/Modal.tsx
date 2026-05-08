@@ -52,7 +52,7 @@ export default function Modal({ isOpen, onClose, children, className = '' }: Mod
             {/* Close button */}
             <button
               onClick={onClose}
-              className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-8 sm:h-8 rounded-full glass flex items-center justify-center text-white/40 hover:text-white/80 hover:bg-white/10 transition-all duration-300 text-sm z-10"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-8 sm:h-8 rounded-full glass flex items-center justify-center text-white/40 hover:text-white/80 hover:bg-white/10 transition-all duration-300 text-sm z-20"
               aria-label="Close"
             >
               ✕
