@@ -411,12 +411,10 @@ export interface UnlockableRoom {
 }
 
 export const UNLOCKABLE_ROOMS: UnlockableRoom[] = [
-  { id: 'observatory', label: 'Observatory', emoji: '🔭', description: 'A quiet place to watch the stars' },
   { id: 'dream-train', label: 'Dream Train', emoji: '🚂', description: 'A train through your dreams' },
   { id: 'rooftop', label: 'Rooftop', emoji: '🏔️', description: 'Above the city, under the stars' },
   { id: 'underwater', label: 'Underwater Memories', emoji: '🌊', description: 'Deep where memories drift' },
   { id: 'lantern-festival', label: 'Lantern Festival', emoji: '🏮', description: 'Release your wishes' },
-  { id: 'vhs-archive', label: 'VHS Archive', emoji: '📼', description: 'Rewinding moments' },
 ];
 
 export function checkUnlockCondition(roomId: string, state: UniverseState): boolean {

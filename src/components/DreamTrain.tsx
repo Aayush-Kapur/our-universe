@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Howl } from 'howler';
 import { dreamTrainScenes } from '@/lib/data';
 import { getDailySeed, seededRandom } from '@/lib/engine';
 import Modal from './ui/Modal';
@@ -13,6 +14,40 @@ interface DreamTrainProps {
 export default function DreamTrain({ isOpen, onClose }: DreamTrainProps) {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [moving, setMoving] = useState(true);
+  const trainAudio = useRef<Howl | null>(null);
+
+  // Initialize audio
+  useEffect(() => {
+    trainAudio.current = new Howl({
+      src: ['https://cdn.pixabay.com/download/audio/2022/01/18/audio_145326fc99.mp3?filename=train-inside-110036.mp3'],
+      loop: true,
+      volume: 0,
+    });
+
+    return () => {
+      if (trainAudio.current) {
+        trainAudio.current.unload();
+      }
+    };
+  }, []);
+
+  // Handle audio playback
+  useEffect(() => {
+    const sound = trainAudio.current;
+    if (!sound) return;
+
+    if (isOpen && moving) {
+      if (!sound.playing()) {
+        sound.play();
+      }
+      sound.fade(0, 0.4, 1000);
+    } else {
+      sound.fade(sound.volume(), 0, 1000);
+      setTimeout(() => {
+        if (!moving || !isOpen) sound.pause();
+      }, 1000);
+    }
+  }, [isOpen, moving]);
 
   useEffect(() => {
     if (isOpen) {
